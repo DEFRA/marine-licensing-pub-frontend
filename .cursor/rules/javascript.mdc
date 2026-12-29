@@ -1,0 +1,66 @@
+---
+description: Javascript in Defra
+globs: *.js
+alwaysApply: true
+---
+# JavaScript in Defra
+
+## Tech Stack
+- Node.js + Hapi.js (do NOT use Express)
+- govuk-frontend npm library
+- Nunjucks templates npm library
+- Vite
+- Vitest + ESLint + Prettier
+- SCSS + Stylelint
+
+## Code Standards
+- Use vanilla JavaScript (no TypeScript files)
+- Use JSDoc for type annotations
+- Use ES Modules with named exports
+- Use absolute imports with the '#/' alias for internal project files
+- Use convict for configuration management
+- Use BEM-style naming with 'app-' prefix
+- Use curly braces for control structures
+- Use constants instead of magic strings and numbers
+- Use child functions when function complexity is greater than ten
+- Only use comments to clarify complex or non-obvious logic
+
+## Project Structure
+- /src/client/ - Browser JavaScript and SCSS, built by Vite
+- /src/config/ - Configuration and setup
+  - /nunjucks/ - Template engine setup
+    - /context/ - Values available to every template
+    - /filters/ - Custom Nunjucks filters
+    - /globals/ - Global template variables
+- /src/server/ - Server-side code
+  - server.js - Server setup and plugin registration
+  - /common/ - Shared components, constants, helpers and templates
+  - /plugins/ - Hapi plugins, including router.js for route aggregation
+  - /routes/{feature}/ - Feature modules
+    - controller.js - Route handlers
+    - controller.test.js - Unit tests
+    - index.js - Route definitions, exported as a Hapi plugin
+    - index.njk - Feature template
+- /test-helpers/ - Shared test utilities
+
+## Controller Patterns
+- Export named controllers
+- Standard handler parameters: (request, h)
+- Use h.view for template rendering
+- Use h.redirect for navigation
+- Let unexpected errors propagate: catchAll in common/helpers/errors.js logs them and renders the error page
+
+## Configuration
+- Add settings to the convict schema in src/config/config.js
+- Read them with config.get(), not process.env
+
+## Testing
+- Test functionality, not implementation
+- Use describe blocks and beforeEach for setup
+- Mock external dependencies
+- Unit test files should be in the same folder as the main code they are testing
+- Prefer `vi.mocked()` over `spyOn` for module-level mocking; use `spyOn` for instance-specific mocking only
+
+## SonarQube
+- do not assign to undefined; use null
+- function names must follow regex: ^[a-z][a-zA-Z0-9]*$ (start with lowercase, camelCase)

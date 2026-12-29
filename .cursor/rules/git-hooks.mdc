@@ -1,0 +1,15 @@
+---
+description: Run format, lint and tests before commits (Husky pre-commit)
+alwaysApply: true
+---
+
+# Git hooks and formatting
+
+If the hooks are installed (`npm run setup:husky`), Husky runs `npm run git:pre-commit-hook` on every commit, which executes the security audit, format check, lint and tests.
+
+After editing any `.js`, `.cjs`, `.json`, or `.md` files, and **before** telling the user to commit or opening a PR:
+
+1. Run `npm run format`.
+2. Run `npm run lint`.
+3. Run `npm test`.
+4. If any fail, fix the issues; do not leave them for the pre-commit hook to catch.
