@@ -10,6 +10,8 @@ new RuleTester().run('cdp-logging-validator', cdpLoggingValidator, {
     "logger.info('message only')",
     "logger.info({ event: { action: 'x', outcome: 'success' } }, 'message')",
     "request.logger.error({ err: error }, 'message')",
+    'logger.info({ event: eventDetails })',
+    'logger.info({ event: buildEvent() })',
     'other.info({ foo: 1 })'
   ],
   invalid: [
@@ -22,6 +24,10 @@ new RuleTester().run('cdp-logging-validator', cdpLoggingValidator, {
       code: "request.logger.info({ event: { category: 'x' } })",
       errors: invalidKey('event.category')
     },
+    ...["'startup'", '`startup`'].map((value) => ({
+      code: `logger.info({ event: ${value} })`,
+      errors: [{ messageId: 'invalidGroup', data: { key: 'event' } }]
+    })),
     {
       code: "logger.info({ event: { outcome: 'ok' } })",
       errors: [

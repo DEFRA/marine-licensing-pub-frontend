@@ -79,8 +79,20 @@ const checkProperty = (context, prop, schema, prefix) => {
     return
   }
 
-  if (schema[key] !== true && prop.value.type === 'ObjectExpression') {
+  if (schema[key] === true) {
+    return
+  }
+
+  if (prop.value.type === 'ObjectExpression') {
     checkObject(context, prop.value, schema[key], `${prefix}${key}.`)
+  }
+
+  if (['Literal', 'TemplateLiteral'].includes(prop.value.type)) {
+    context.report({
+      node: prop.value,
+      messageId: 'invalidGroup',
+      data: { key: prefix + key }
+    })
   }
 }
 
@@ -101,6 +113,7 @@ export default {
     schema: [],
     messages: {
       invalidKey: '`{{key}}` is not a valid CDP log field.',
+      invalidGroup: '`{{key}}` must be an object of CDP log fields.',
       invalidValue: '`{{key}}` must be a string literal, one of: {{allowed}}.'
     }
   },
