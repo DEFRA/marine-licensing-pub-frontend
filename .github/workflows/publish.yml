@@ -39,7 +39,7 @@ jobs:
           npm test
 
       - name: Build and Publish
-        uses: DEFRA/cdp-build-action/build@e48f64a5c90fe53773bce0bd5d8195fbd19aae95 # main
+        uses: DEFRA/cdp-build-action/build@3e36385ac949cdfdd36afc789cd6c6018d8b4a35 # stable
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
