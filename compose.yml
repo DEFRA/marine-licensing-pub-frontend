@@ -1,9 +1,6 @@
 services:
   redis-pub-frontend:
     image: redis:7.2.3-alpine3.18
-    ports:
-      - '6381:6379'
-    restart: always
     networks:
       - cdp-tenant
 

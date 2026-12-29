@@ -83,7 +83,7 @@ Install application dependencies:
 npm install
 ```
 
-Create a local `.env` file, which runs the service on port 3004 so that it does not clash with
+Create a local `.env` file, which makes `npm run dev` use port 3004 so that it does not clash with
 `marine-licensing-frontend` on port 3000:
 
 ```bash
@@ -119,8 +119,10 @@ npm run test
 To mimic the application running in `production` mode locally run:
 
 ```bash
-npm start
+PORT=3004 npm start
 ```
+
+`npm start` does not read `.env`, so set any environment variables it needs in the shell.
 
 ### Npm scripts
 
@@ -190,7 +192,7 @@ docker run -p 3000:3000 marine-licensing-pub-frontend
 
 A local environment with:
 
-- Redis, on port 6381
+- Redis, reachable only by containers on the `cdp-tenant` network
 - This service, on port 3004
 
 ```bash
