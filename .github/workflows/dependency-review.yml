@@ -1,0 +1,25 @@
+# Catches new vulnerable dependencies introduced in PRs (GitHub Advisory Database).
+# See: https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configuring-the-dependency-review-action
+name: Dependency Review
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+
+      - name: Dependency Review
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec #v5
+        with:
+          # Fail the job if the PR adds or updates to a vulnerable version (high or critical).
+          # Adjust to moderate or critical if needed: https://github.com/actions/dependency-review-action#configuration-options
+          fail-on-severity: high

@@ -14,21 +14,18 @@ jobs:
   pr-validator:
     name: Run Pull Request Checks
     runs-on: ubuntu-latest
-#    permissions: # uncomment with the SonarCloud steps below
-#      contents: read
-#      id-token: write
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Test code and Create Test Coverage Reports
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
           cache: npm
-
-      - name: Security audit
-        run: npm run security-audit
 
       - run: |
           npm ci
@@ -37,21 +34,24 @@ jobs:
           npm run lint
           npm test
 
+      - name: Security audit
+        run: npm run audit
+
       - name: Test Docker Image Build
         run: |
           set +e
-          docker build --no-cache --tag cdp-node-frontend-template .
+          docker build --no-cache --tag marine-licensing-pub-frontend .
           exit $?
 
-#      - name: SonarCloud Auth
-#        if: github.actor != 'dependabot[bot]'
-#        id: sonar-auth
-#        uses: SonarSource/sonarqube-auth-action@v1.2
-#
-#      - name: SonarCloud Scan
-#        if: github.actor != 'dependabot[bot]'
-#        uses: SonarSource/sonarqube-scan-action@v8.5.1
-#        with:
-#          args: >
-#            -Dsonar.organization=${{ steps.sonar-auth.outputs.organization }}
-#            -Dsonar.projectKey=${{ steps.sonar-auth.outputs.project-key }}
+      - name: SonarCloud Auth
+        if: github.actor != 'dependabot[bot]'
+        id: sonar-auth
+        uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2
+
+      - name: SonarCloud Scan
+        if: github.actor != 'dependabot[bot]'
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        with:
+          args: >
+            -Dsonar.organization=${{ steps.sonar-auth.outputs.organization }}
+            -Dsonar.projectKey=${{ steps.sonar-auth.outputs.project-key }}
