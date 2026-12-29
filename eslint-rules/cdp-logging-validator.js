@@ -2,7 +2,7 @@
 // (request/server/this/job.logger) for the pino log levels.
 const LOGGER_CALL =
   'CallExpression[callee.computed=false]' +
-  '[callee.property.name=/^(debug|info|warn|error|fatal)$/]' +
+  '[callee.property.name=/^(trace|debug|info|warn|error|fatal)$/]' +
   ':matches([callee.object.name="logger"], [callee.object.property.name="logger"])'
 
 const CDP_SCHEMA = {
