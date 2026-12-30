@@ -68,7 +68,7 @@
     "@babel/preset-env": "8.1.5",
     "@defra/hapi-connect": "1.0.3",
     "@vitest/coverage-v8": "5.1.2",
-    "audit-ci": "7.1.1",
+    "audit-ci": "8.1.0",
     "cheerio": "1.2.0",
     "eslint": "10.17.0",
     "husky": "9.1.7",
