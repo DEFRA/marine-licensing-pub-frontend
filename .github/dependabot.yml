@@ -4,6 +4,8 @@ updates:
   # Update npm packages
   - package-ecosystem: npm
     directory: /
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 10
 
     # Group packages into shared PR
@@ -68,6 +70,8 @@ updates:
   # Update GitHub Actions
   - package-ecosystem: github-actions
     directory: /
+    cooldown:
+      default-days: 7
 
     # Schedule run every Monday, local time
     schedule:

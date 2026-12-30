@@ -7,6 +7,10 @@ node_modules
 npm-debug.log
 coverage
 .cache
-.envrc
+.envrc*
 tsconfig.tsbuildinfo
-.env
+.env*
+!.env.template
+
+# Claude local settings
+.claude/settings.local.json

@@ -1,18 +1,22 @@
-# marine-licensing-pub-frontend
+# Marine licensing public register - frontend
 
 [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=DEFRA_marine-licensing-pub-frontend&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=DEFRA_marine-licensing-pub-frontend)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=DEFRA_marine-licensing-pub-frontend&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=DEFRA_marine-licensing-pub-frontend)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=DEFRA_marine-licensing-pub-frontend&metric=coverage)](https://sonarcloud.io/summary/new_code?id=DEFRA_marine-licensing-pub-frontend)
 
-Core delivery platform Node.js Frontend Template.
+Public-facing frontend for the marine licensing public register. The register data is held by the
+[marine-licensing-public-register](https://github.com/DEFRA/marine-licensing-public-register) backend service.
 
 - [Requirements](#requirements)
   - [Node.js](#nodejs)
 - [Server-side Caching](#server-side-caching)
 - [Redis](#redis)
+- [Proxy](#proxy)
 - [Local Development](#local-development)
   - [Setup](#setup)
+  - [Git hooks](#git-hooks)
   - [Development](#development)
+  - [Testing](#testing)
   - [Production](#production)
   - [Npm scripts](#npm-scripts)
   - [Update dependencies](#update-dependencies)
@@ -54,10 +58,8 @@ instance of the service and it will not persist between restarts.
 
 Redis is an in-memory key-value store. Every instance of a service has access to the same Redis key-value store similar
 to how services might have a database (or MongoDB). All frontend services are given access to a namespaced prefixed that
-matches the service name. e.g. `my-service` will have access to everything in Redis that is prefixed with `my-service`.
-
-If your service does not require a session cache to be shared between instances or if you don't require Redis, you can
-disable setting `SESSION_CACHE_ENGINE=false` or changing the default value in `src/config/index.js`.
+matches the service name, so this service has access to everything in Redis that is prefixed with
+`marine-licensing-pub-frontend`.
 
 ## Proxy
 
@@ -81,12 +83,19 @@ Install application dependencies:
 npm install
 ```
 
+Create a local `.env` file, which makes `npm run dev` use port 3004 so that it does not clash with
+`marine-licensing-frontend` on port 3000:
+
+```bash
+cp .env.template .env
+```
+
 ### Git hooks
 
 Install git hooks (optional)
 
 ```bash
-npm run git:hooks
+npm run setup:husky
 ```
 
 ### Development
@@ -97,13 +106,23 @@ To run the application in `development` mode run:
 npm run dev
 ```
 
+### Testing
+
+To test the application run:
+
+```bash
+npm run test
+```
+
 ### Production
 
 To mimic the application running in `production` mode locally run:
 
 ```bash
-npm start
+PORT=3004 npm start
 ```
+
+`npm start` does not read `.env`, so set any environment variables it needs in the shell.
 
 ### Npm scripts
 
@@ -173,11 +192,8 @@ docker run -p 3000:3000 marine-licensing-pub-frontend
 
 A local environment with:
 
-- Floci (replacing Localstack) for AWS services (S3, SQS)
-- Redis
-- MongoDB
-- This service.
-- A commented out backend example.
+- Redis, reachable only by containers on the `cdp-tenant` network
+- This service, on port 3004
 
 ```bash
 docker compose up --build -d
@@ -185,8 +201,7 @@ docker compose up --build -d
 
 ### Dependabot
 
-We have added an example dependabot configuration file to the repository. You can enable it by renaming
-the [.github/example.dependabot.yml](.github/example.dependabot.yml) to `.github/dependabot.yml`
+Dependabot is configured in [.github/dependabot.yml](.github/dependabot.yml).
 
 ### SonarCloud
 
